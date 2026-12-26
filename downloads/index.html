@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><script>document.documentElement.classList.add('x-js','x-loading');setTimeout(function(){var l=document.getElementById('x-load');document.documentElement.classList.remove('x-loading');if(l)l.remove()},12000);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fa" dir="rtl"><head><script>document.documentElement.classList.add('x-js','x-loading');setTimeout(function(){var l=document.getElementById('x-load');document.documentElement.classList.remove('x-loading');if(l)l.remove()},12000);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آموزش چند رسانه‌ای اعتبار اسنادی داخلی ریالی | سیدمهدی دکه‌ای</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;700;800&display=swap" rel="stylesheet">
@@ -115,6 +115,9 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
 @keyframes rp{to{transform:scale(4);opacity:0}}
 .pm-x{transition:transform .4s,background .3s}.pm-x:hover{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){.btn:before{animation:none!important}.btn .rp{display:none}}
+h1{max-width:100%;overflow:hidden}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (max-width:520px){.wrap{padding-top:40px}.item{padding:14px;gap:12px}.meta small{font-size:12px;line-height:1.9}}
 </style></head><body>    <div class="x-load" id="x-load" role="progressbar" aria-label="در حال بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="x-load__half x-load__half--top"></div>
       <div class="x-load__half x-load__half--bot"></div>
@@ -388,4 +391,5 @@ document.getElementById('pm').addEventListener('click',function(){setTimeout(pai
       })();
     </script>
 <script>document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),c=document.createElement('span');c.className='rp';c.style.width=c.style.height=s+'px';c.style.left=(e.clientX-r.left-s/2)+'px';c.style.top=(e.clientY-r.top-s/2)+'px';b.appendChild(c);setTimeout(function(){c.remove()},750)})});</script>
+<script>(function(){var h=document.querySelector('h1');function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>11){s-=.5;h.style.fontSize=s+'px'}}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();</script>
 </body></html>
