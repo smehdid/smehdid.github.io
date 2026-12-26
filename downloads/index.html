@@ -172,7 +172,7 @@ h1{max-width:100%;overflow:hidden}
 <script>
 (function(){var m=document.getElementById('pm'),v=document.getElementById('pmV'),t=document.getElementById('pmT');
 function close(){m.classList.remove('on');v.pause();setTimeout(function(){v.removeAttribute('src');v.load()},450)}
-document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.textContent=a.closest('.item').querySelector('strong').textContent;v.src=a.dataset.src;m.classList.add('on');v.play().catch(function(){})})});
+document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.textContent=a.closest('.item').querySelector('strong').textContent;v.src=a.dataset.src;m.classList.add('on');v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){window.pmBlocked&&window.pmBlocked()})})});
 document.getElementById('pmX').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});})();
 
@@ -392,4 +392,11 @@ document.getElementById('pm').addEventListener('click',function(){setTimeout(pai
     </script>
 <script>document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),c=document.createElement('span');c.className='rp';c.style.width=c.style.height=s+'px';c.style.left=(e.clientX-r.left-s/2)+'px';c.style.top=(e.clientY-r.top-s/2)+'px';b.appendChild(c);setTimeout(function(){c.remove()},750)})});</script>
 <script>(function(){var h=document.querySelector('h1');function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>11){s-=.5;h.style.fontSize=s+'px'}}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();</script>
+<script>(function(){var v=document.getElementById('pmV'),L=document.getElementById('pmL'),T=document.getElementById('pmLT'),tm=0;
+window.pmBlocked=function(){L.classList.add('off')};
+function arm(){clearTimeout(tm);tm=setTimeout(function(){if(v.readyState<2){T.textContent='اینترنت کند است؛ می‌توانید «دانلود» را بزنید'}},12000)}
+v.addEventListener('loadstart',arm);
+['loadeddata','canplay','playing'].forEach(function(e){v.addEventListener(e,function(){clearTimeout(tm);if(e!=='loadeddata'||v.paused)L.classList.add('off')})});
+v.addEventListener('error',function(){clearTimeout(tm);T.textContent='پخش در این مرورگر ممکن نشد؛ «دانلود» را بزنید'});
+})();</script>
 </body></html>
