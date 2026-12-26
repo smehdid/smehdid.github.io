@@ -38,6 +38,19 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
 .pm-x{background:none;border:1px solid rgba(217,185,138,.45);color:var(--gold);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
 .pm-x:hover{background:rgba(217,185,138,.15)}
 .pm video{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:16/9;accent-color:#E0B36A}
+
+.pm-stage{position:relative}
+.pm-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:14px;background:radial-gradient(circle at 50% 45%,rgba(224,179,106,.12),rgba(0,0,0,.85) 70%);transition:opacity .5s;pointer-events:none}
+.pm-load.off{opacity:0}
+.pm-ring{width:110px;height:110px;position:relative}
+.pm-ring svg{transform:rotate(-90deg)}
+.pm-ring circle{fill:none;stroke-width:5}
+.pm-ring .bg{stroke:rgba(217,185,138,.18)}
+.pm-ring .fg{stroke:url(#pmg);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset .4s ease;filter:drop-shadow(0 0 6px rgba(255,227,176,.6))}
+.pm-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:var(--gold2)}
+.pm-lt{color:var(--mut);font-size:13px}
+.pm-bar{width:min(260px,60%);height:3px;border-radius:3px;background:rgba(217,185,138,.18);overflow:hidden}
+.pm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E0B36A,#FFE3B0);transition:width .4s ease}
 </style></head><body><main class="wrap">
 <p class="eyebrow">دانلود</p>
 <h1>آموزش چند رسانه‌ای <span>اعتبار اسنادی داخلی ریالی</span></h1>
@@ -80,12 +93,24 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
 </li>
 </ul>
 <p class="note">برای ذخیره روی «دانلود» بزنید؛ «پخش» ویدیو را در مرورگر باز می‌کند.</p>
-</main><div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog"><div class="pm-head"><span id="pmT"></span><button class="pm-x" id="pmX" aria-label="بستن">×</button></div><video id="pmV" controls playsinline preload="metadata"></video></div></div>
+</main><div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog"><div class="pm-head"><span id="pmT"></span><button class="pm-x" id="pmX" aria-label="بستن">×</button></div><div class="pm-stage"><video id="pmV" controls playsinline preload="auto"></video><div class="pm-load" id="pmL"><div class="pm-ring"><svg width="110" height="110"><defs><linearGradient id="pmg"><stop offset="0" stop-color="#E0B36A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="50"/><circle class="fg" id="pmC" cx="55" cy="55" r="50"/></svg><div class="pm-pct" id="pmP">۰٪</div></div><div class="pm-lt" id="pmLT">در حال بارگذاری…</div><div class="pm-bar"><i id="pmB"></i></div></div></div></div></div>
 <script>
 (function(){var m=document.getElementById('pm'),v=document.getElementById('pmV'),t=document.getElementById('pmT');
 function close(){m.classList.remove('on');v.pause();setTimeout(function(){v.removeAttribute('src');v.load()},450)}
 document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.textContent=a.closest('.item').querySelector('strong').textContent;v.src=a.dataset.src;m.classList.add('on');v.play().catch(function(){})})});
 document.getElementById('pmX').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});})();
+
+(function(){var v=document.getElementById('pmV'),L=document.getElementById('pmL'),P=document.getElementById('pmP'),C=document.getElementById('pmC'),B=document.getElementById('pmB'),T=document.getElementById('pmLT');
+var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+function pct(){if(!v.duration||!isFinite(v.duration))return 0;var t=v.currentTime,e=0;for(var i=0;i<v.buffered.length;i++){if(v.buffered.start(i)<=t+0.5){e=Math.max(e,v.buffered.end(i))}}return Math.min(100,Math.round(e/v.duration*100))}
+function upd(){var p=pct();P.textContent=fa(p)+'٪';C.style.strokeDashoffset=314-314*p/100;B.style.width=p+'%'}
+function show(txt){T.textContent=txt;L.classList.remove('off')}function hide(){L.classList.add('off')}
+['progress','loadedmetadata','timeupdate'].forEach(function(e){v.addEventListener(e,upd)});
+v.addEventListener('loadstart',function(){P.textContent='۰٪';C.style.strokeDashoffset=314;B.style.width='0';show('در حال بارگذاری…')});
+v.addEventListener('waiting',function(){show('در حال بارگذاری…')});
+v.addEventListener('playing',hide);v.addEventListener('canplay',function(){if(!v.paused)hide()});
+v.addEventListener('pause',function(){if(v.readyState>=3)hide()});
+})();
 </script>
 </body></html>
