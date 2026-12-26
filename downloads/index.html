@@ -99,6 +99,22 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
         .x-load.is-out .x-load__half { transform: none; opacity: 0; }
         .x-load.is-out .x-load__pct { transform: none; }
       }
+
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background-color .45s,color .3s,border-color .3s}
+.btn:not(.ghost){box-shadow:0 6px 22px rgba(224,179,106,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:not(.ghost):before{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite;z-index:-1}
+.item:nth-child(2n) .btn:before{animation-delay:1.2s}.item:nth-child(3n) .btn:before{animation-delay:2.3s}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.btn.ghost:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 140% at 50% 120%,rgba(255,227,176,.35),transparent 60%);opacity:0;transition:opacity .45s;z-index:-1}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.ghost):hover{box-shadow:0 10px 34px rgba(255,227,176,.45),0 0 0 1px rgba(255,227,176,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn.ghost:hover{border-color:var(--gold2);color:var(--gold2);box-shadow:0 0 24px rgba(224,179,106,.3)}
+.btn.ghost:hover:before{opacity:1}
+.btn:active{transform:scale(.95)}
+.btn .rp{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:rgba(255,244,222,.55);animation:rp .7s ease-out forwards;z-index:-1}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.pm-x{transition:transform .4s,background .3s}.pm-x:hover{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.btn:before{animation:none!important}.btn .rp{display:none}}
 </style></head><body>    <div class="x-load" id="x-load" role="progressbar" aria-label="در حال بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="x-load__half x-load__half--top"></div>
       <div class="x-load__half x-load__half--bot"></div>
@@ -371,4 +387,5 @@ document.getElementById('pm').addEventListener('click',function(){setTimeout(pai
         requestAnimationFrame(step);
       })();
     </script>
+<script>document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),c=document.createElement('span');c.className='rp';c.style.width=c.style.height=s+'px';c.style.left=(e.clientX-r.left-s/2)+'px';c.style.top=(e.clientY-r.top-s/2)+'px';b.appendChild(c);setTimeout(function(){c.remove()},750)})});</script>
 </body></html>
