@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fa" dir="rtl"><head><script>document.documentElement.classList.add('x-js','x-loading');setTimeout(function(){var l=document.getElementById('x-load');document.documentElement.classList.remove('x-loading');if(l)l.remove()},12000);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>آموزش چند رسانه‌ای اعتبار اسنادی داخلی ریالی | سیدمهدی دکه‌ای</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#D9B98A;--gold2:#FFE3B0;--ink:#f3eee6;--mut:#a59d90}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,7 +66,48 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
 .st.done{display:inline-block;color:#1a1408;background:linear-gradient(135deg,var(--gold2),#E0B36A)}
 .st.part{display:inline-block;color:var(--gold);border:1px solid rgba(217,185,138,.5)}
 @media (max-width:520px){.th{width:100%}}
-</style></head><body><canvas id="x-silk" aria-hidden="true"></canvas><main class="wrap">
+:root{--gutter:clamp(16px,3vw,32px);--sans:"Vazirmatn",sans-serif;--text-primary:#f2f0ee;--text-secondary:#a8a4a0;--x-red:#d9b98a;--x-slow:cubic-bezier(0.22,0.61,0.36,1)}
+      /* loader */
+      .x-load { display: none; }
+      .x-js .x-load { position: fixed; inset: 0; z-index: 100; display: block; }
+      html.x-loading { overflow: hidden; }
+      .x-load__half { position: absolute; left: 0; right: 0; height: 50.5%; background: #030304; transition: transform 1.1s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.4s; }
+      .x-load__half--top { top: 0; }
+      .x-load__half--bot { bottom: 0; }
+      .x-load__pct { position: absolute; right: var(--gutter); bottom: calc(50% + 22px); margin: 0; font: 200 clamp(64px, 17vw, 168px) / 1 var(--sans); letter-spacing: -0.02em; color: var(--text-primary); text-align: right; font-variant-numeric: tabular-nums; transition: opacity 0.45s, transform 0.9s var(--x-slow); }
+      .x-load__lbl { position: absolute; right: var(--gutter); top: calc(50% + 18px); margin: 0; display: flex; align-items: center; gap: 10px; font: 400 12px/1.6 var(--sans); letter-spacing: 0.12em; color: var(--text-secondary); transition: opacity 0.45s; }
+      .x-load__lbl::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--x-red); box-shadow: 0 0 8px var(--x-red); animation: x-blink 0.9s steps(2) infinite; }
+      @keyframes x-blink { 50% { opacity: 0.15; } }
+      .x-load__bar { position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; height: 1px; background: #ffffff14; transition: opacity 0.9s 0.2s, transform 0.9s var(--x-slow); }
+      .x-load__bar i { position: absolute; inset: -1px 0; background: linear-gradient(to left, #fff4de 0%, #ecd4a8 18%, #d9b98a 55%, #8c6d42 100%); transform-origin: right center; transform: scaleX(0); box-shadow: 0 0 8px #e3c596, 0 0 26px #d9b98a99, 0 0 60px #d9b98a44; animation: x-molten 1.7s ease-in-out infinite; }
+      @keyframes x-molten { 0%, 100% { filter: brightness(1); } 23% { filter: brightness(1.35); } 31% { filter: brightness(0.85); } 58% { filter: brightness(1.2); } 74% { filter: brightness(0.95); } }
+      @media (prefers-reduced-motion: reduce) { .x-load__bar i { animation: none; } }
+      .x-load__ticks { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(50% + 6px); height: 5px; background: repeating-linear-gradient(to left, #ffffff40 0 1px, transparent 1px 10%); transition: opacity 0.4s; }
+      .x-load.is-flash .x-load__bar i { animation: x-bflash 0.42s ease-out; }
+      @keyframes x-bflash { 0% { background: var(--x-red); } 30% { background: #fff; box-shadow: 0 0 18px #fff, 0 0 60px var(--x-red), 0 0 120px var(--x-red); } 100% { background: var(--x-red); } }
+      .x-load.is-out { pointer-events: none; }
+      .x-load.is-out .x-load__half--top { transform: translateY(-101%); }
+      .x-load.is-out .x-load__half--bot { transform: translateY(101%); }
+      .x-load.is-out .x-load__pct { opacity: 0; transform: translateY(-40px); }
+      .x-load.is-out .x-load__lbl, .x-load.is-out .x-load__ticks { opacity: 0; }
+      .x-load.is-out .x-load__bar { opacity: 0; transform: scaleY(4); }
+      @media (prefers-reduced-motion: reduce) {
+        .x-flash { display: none; }
+        .x-hint i { animation: none; }
+        .x-load__lbl::after { animation: none; }
+        .x-load.is-flash .x-load__bar i { animation: none; }
+        .x-load.is-out .x-load__half { transform: none; opacity: 0; }
+        .x-load.is-out .x-load__pct { transform: none; }
+      }
+</style></head><body>    <div class="x-load" id="x-load" role="progressbar" aria-label="در حال بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="x-load__half x-load__half--top"></div>
+      <div class="x-load__half x-load__half--bot"></div>
+      <p class="x-load__pct" id="x-pct">۰۰٪</p>
+      <div class="x-load__bar"><i id="x-bar"></i></div>
+      <div class="x-load__ticks" aria-hidden="true"></div>
+      <p class="x-load__lbl">در حال بارگذاری</p>
+    </div>
+<canvas id="x-silk" aria-hidden="true"></canvas><main class="wrap">
 <p class="eyebrow">دانلود</p>
 <h1>آموزش چند رسانه‌ای <span>اعتبار اسنادی داخلی ریالی</span></h1>
 <p class="lead">۷ قسمت ویدیویی</p>
@@ -292,6 +333,42 @@ document.getElementById('pm').addEventListener('click',function(){setTimeout(pai
         cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; cv.style.display = "none"; });
         window.xSilk = { canvas: cv, gl: gl, program: pr, uniforms: U, state: S, render: kick, still: still };
         kick();
+      })();
+    </script>
+<script>
+      /* loader: counts to 100 on fonts and page load, at least 1.8 s, then splits open */
+      (function () {
+        var doc = document, root = doc.documentElement, L = doc.getElementById("x-load");
+        if (!L) { window.xGo = performance.now(); return; }
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var pct = doc.getElementById("x-pct"), bar = doc.getElementById("x-bar");
+        var fa = function (s) { return String(s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+        var tasks = 0, done = 0;
+        function task(p) { tasks++; var fin = false, ok = function () { if (!fin) { fin = true; done++; } }; p.then(ok, ok); setTimeout(ok, 7000); }
+        if (doc.fonts && doc.fonts.load) task(Promise.all([doc.fonts.load("200 60px Vazirmatn"), doc.fonts.load("400 20px Vazirmatn"), doc.fonts.load("800 60px Vazirmatn")]).then(function () { return doc.fonts.ready; }));
+        task(new Promise(function (res) { if (doc.readyState === "complete") res(); else window.addEventListener("load", res); }));
+        var MIN = still ? 500 : 1800, t0 = performance.now(), shown = 0, last = -1, ended = false;
+        function step(now) {
+          var el = now - t0, real = tasks ? done / tasks : 1;
+          var time = Math.min(1, el / MIN); time = time < 0.5 ? 2 * time * time : 1 - Math.pow(-2 * time + 2, 2) / 2;
+          var target = Math.min(time, real >= 1 ? 1 : 0.12 + 0.76 * real + 0.08 * Math.min(1, el / 5000));
+          shown += (target - shown) * (still ? 0.3 : 0.09);
+          if (target === 1 && shown > 0.996) shown = 1;
+          var n = Math.round(shown * 100);
+          if (n !== last) { last = n; pct.textContent = fa(n < 10 ? "0" + n : n) + "٪"; L.setAttribute("aria-valuenow", n); }
+          bar.style.transform = "scaleX(" + shown + ")";
+          if (shown >= 1) finish(); else requestAnimationFrame(step);
+        }
+        function finish() {
+          if (ended) return; ended = true;
+          L.classList.add("is-flash");
+          setTimeout(function () {
+            L.classList.add("is-out"); root.classList.remove("x-loading");
+            window.xGo = performance.now();
+            setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 1300);
+          }, still ? 0 : 420);
+        }
+        requestAnimationFrame(step);
       })();
     </script>
 </body></html>
