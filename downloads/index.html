@@ -118,6 +118,14 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
 h1{max-width:100%;overflow:hidden}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 @media (max-width:520px){.wrap{padding-top:40px}.item{padding:14px;gap:12px}.meta small{font-size:12px;line-height:1.9}}
+
+.pm-btns{display:flex;gap:8px}.pm-fs{display:flex;align-items:center;justify-content:center}.pm-fs:hover{transform:none}
+.pm.full{padding:0;background:#000}
+.pm.full .pm-box{width:100vw;height:100dvh;max-width:none;border-radius:0;padding:0;border:0;display:flex;flex-direction:column;background:#000}
+.pm.full .pm-head{position:absolute;top:0;left:0;right:0;z-index:3;padding:12px 14px;background:linear-gradient(#000a,transparent)}
+.pm.full .pm-stage{flex:1;display:flex}
+.pm.full video{border-radius:0;aspect-ratio:auto;height:100%;object-fit:contain}
+.q{display:inline-block;margin-inline-start:6px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:700;color:#1a1408;background:linear-gradient(135deg,var(--gold2),#E0B36A);vertical-align:middle}
 </style></head><body>    <div class="x-load" id="x-load" role="progressbar" aria-label="در حال بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="x-load__half x-load__half--top"></div>
       <div class="x-load__half x-load__half--bot"></div>
@@ -133,46 +141,46 @@ h1{max-width:100%;overflow:hidden}
 <ul>
 <li class="item" style="--d:0.08s">
   <div class="th" data-n="1"><img src="thumbs/part-1.jpg" alt="قسمت ۱" loading="lazy"><span class="n">۰۱</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۱</strong><span class="st" data-n="1"></span><small>حجم <bdi>۹۸</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۳۴</bdi></small></div>
+  <div class="meta"><strong>قسمت ۱<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="1"></span><small>حجم <bdi class="sz" data-full="۹۸" data-lite="۱۶">۹۸</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۳۴</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-1.mp4" data-src="files/LC-Sarmayeh-Part-1.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-1.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.16s">
   <div class="th" data-n="2"><img src="thumbs/part-2.jpg" alt="قسمت ۲" loading="lazy"><span class="n">۰۲</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۲</strong><span class="st" data-n="2"></span><small>حجم <bdi>۹۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="meta"><strong>قسمت ۲<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="2"></span><small>حجم <bdi class="sz" data-full="۹۹" data-lite="۱۶">۹۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-2.mp4" data-src="files/LC-Sarmayeh-Part-2.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-2.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.24s">
   <div class="th" data-n="3"><img src="thumbs/part-3.jpg" alt="قسمت ۳" loading="lazy"><span class="n">۰۳</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۳</strong><span class="st" data-n="3"></span><small>حجم <bdi>۷۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="meta"><strong>قسمت ۳<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="3"></span><small>حجم <bdi class="sz" data-full="۷۹" data-lite="۱۴">۷۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-3.mp4" data-src="files/LC-Sarmayeh-Part-3.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-3.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.32s">
   <div class="th" data-n="4"><img src="thumbs/part-4.jpg" alt="قسمت ۴" loading="lazy"><span class="n">۰۴</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۴</strong><span class="st" data-n="4"></span><small>حجم <bdi>۸۱</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="meta"><strong>قسمت ۴<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="4"></span><small>حجم <bdi class="sz" data-full="۸۱" data-lite="۱۵">۸۱</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-4.mp4" data-src="files/LC-Sarmayeh-Part-4.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-4.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.40s">
   <div class="th" data-n="5"><img src="thumbs/part-5.jpg" alt="قسمت ۵" loading="lazy"><span class="n">۰۵</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۵</strong><span class="st" data-n="5"></span><small>حجم <bdi>۷۲</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="meta"><strong>قسمت ۵<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="5"></span><small>حجم <bdi class="sz" data-full="۷۲" data-lite="۱۳">۷۲</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-5.mp4" data-src="files/LC-Sarmayeh-Part-5.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-5.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.48s">
   <div class="th" data-n="6"><img src="thumbs/part-6.jpg" alt="قسمت ۶" loading="lazy"><span class="n">۰۶</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۶</strong><span class="st" data-n="6"></span><small>حجم <bdi>۹۵</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="meta"><strong>قسمت ۶<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="6"></span><small>حجم <bdi class="sz" data-full="۹۵" data-lite="۱۷">۹۵</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-6.mp4" data-src="files/LC-Sarmayeh-Part-6.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-6.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.56s">
   <div class="th" data-n="7"><img src="thumbs/part-7.jpg" alt="قسمت ۷" loading="lazy"><span class="n">۰۷</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۷</strong><span class="st" data-n="7"></span><small>حجم <bdi>۹۷</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۲۶</bdi></small></div>
+  <div class="meta"><strong>قسمت ۷<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="7"></span><small>حجم <bdi class="sz" data-full="۹۷" data-lite="۱۷">۹۷</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۲۶</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-7.mp4" data-src="files/LC-Sarmayeh-Part-7.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-7.mp4" download>دانلود</a></div>
 </li>
 </ul>
 <p class="note" hidden>برای ذخیره روی «دانلود» بزنید؛ «پخش» ویدیو را در مرورگر باز می‌کند.</p>
-</main><div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog"><div class="pm-head"><span id="pmT"></span><button class="pm-x" id="pmX" aria-label="بستن">×</button></div><div class="pm-stage"><video id="pmV" controls playsinline preload="auto"></video><div class="pm-load" id="pmL"><div class="pm-ring"><svg width="110" height="110"><defs><linearGradient id="pmg"><stop offset="0" stop-color="#E0B36A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="50"/><circle class="fg" id="pmC" cx="55" cy="55" r="50"/></svg><div class="pm-pct" id="pmP">۰٪</div></div><div class="pm-lt" id="pmLT">در حال بارگذاری…</div><div class="pm-bar"><i id="pmB"></i></div></div></div></div></div>
+</main><div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog"><div class="pm-head"><span id="pmT"></span><span class="pm-btns"><button class="pm-x pm-fs" id="pmF" aria-label="تمام‌صفحه"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg></button><button class="pm-x" id="pmX" aria-label="بستن">×</button></span></div><div class="pm-stage"><video id="pmV" controls playsinline preload="auto"></video><div class="pm-load" id="pmL"><div class="pm-ring"><svg width="110" height="110"><defs><linearGradient id="pmg"><stop offset="0" stop-color="#E0B36A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="50"/><circle class="fg" id="pmC" cx="55" cy="55" r="50"/></svg><div class="pm-pct" id="pmP">۰٪</div></div><div class="pm-lt" id="pmLT">در حال بارگذاری…</div><div class="pm-bar"><i id="pmB"></i></div></div></div></div></div>
 <script>
 (function(){var m=document.getElementById('pm'),v=document.getElementById('pmV'),t=document.getElementById('pmT');
 function close(){m.classList.remove('on');v.pause();setTimeout(function(){v.removeAttribute('src');v.load()},450)}
-document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.textContent=a.closest('.item').querySelector('strong').textContent;v.src=a.dataset.src;m.classList.add('on');v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){window.pmBlocked&&window.pmBlocked()})})});
+document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.textContent=a.closest('.item').querySelector('strong').firstChild.textContent;v.src=(window.matchMedia('(max-width:820px), (pointer:coarse)').matches?a.dataset.src.replace('.mp4','-720.mp4'):a.dataset.src);m.classList.add('on');v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){window.pmBlocked&&window.pmBlocked()})})});
 document.getElementById('pmX').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});})();
 
@@ -399,4 +407,22 @@ v.addEventListener('loadstart',arm);
 ['loadeddata','canplay','playing'].forEach(function(e){v.addEventListener(e,function(){clearTimeout(tm);if(e!=='loadeddata'||v.paused)L.classList.add('off')})});
 v.addEventListener('error',function(){clearTimeout(tm);T.textContent='پخش در این مرورگر ممکن نشد؛ «دانلود» را بزنید'});
 })();</script>
+<script>(function(){var m=document.getElementById('pm'),box=m.querySelector('.pm-stage'),v=document.getElementById('pmV'),F=document.getElementById('pmF');
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+F.addEventListener('click',function(){
+ if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+ if(m.classList.contains('full')){m.classList.remove('full');try{screen.orientation.unlock()}catch(e){}return}
+ var el=box,rq=el.requestFullscreen||el.webkitRequestFullscreen,ok=false;
+ if(rq&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{var r=rq.call(el);ok=true;if(r&&r.then)r.then(lock,function(){fake()})}catch(e){ok=false}}
+ else if(v.webkitEnterFullscreen){try{v.webkitEnterFullscreen();ok=true}catch(e){}}
+ if(!ok)fake();
+ function fake(){m.classList.add('full');lock()}
+ function lock(){try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}
+});
+document.getElementById('pmX').addEventListener('click',function(){m.classList.remove('full');if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)});
+})();</script>
+<script>(function(){if(!window.matchMedia('(max-width:820px), (pointer:coarse)').matches)return;
+document.querySelectorAll('.q').forEach(function(q){q.textContent='۷۲۰p'});
+document.querySelectorAll('.sz').forEach(function(s){s.textContent=s.dataset.lite});
+document.querySelectorAll('a[download]').forEach(function(a){a.href=a.getAttribute('href').replace('.mp4','-720.mp4')});})();</script>
 </body></html>
