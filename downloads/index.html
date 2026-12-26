@@ -51,48 +51,63 @@ ul{list-style:none;margin-top:36px;display:grid;gap:14px}
 .pm-lt{color:var(--mut);font-size:13px}
 .pm-bar{width:min(260px,60%);height:3px;border-radius:3px;background:rgba(217,185,138,.18);overflow:hidden}
 .pm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E0B36A,#FFE3B0);transition:width .4s ease}
-</style></head><body><main class="wrap">
+
+#x-silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:.42}
+.wrap{position:relative;z-index:1}
+.th{position:relative;flex:0 0 auto;width:148px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;cursor:pointer;border:1px solid rgba(217,185,138,.3);background:#000}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.78)}
+.item:hover .th img{transform:scale(1.07);filter:brightness(1)}
+.th .n{position:absolute;top:6px;right:8px;font-weight:800;font-size:15px;color:var(--gold2);text-shadow:0 1px 6px #000}
+.th .pi{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(10,8,4,.55);border:1px solid rgba(255,227,176,.7);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.th .pi:after{content:"";margin-left:3px;border-left:12px solid var(--gold2);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.th .pr{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
+.th .pr i{display:block;height:100%;width:0;margin-left:auto;background:linear-gradient(90deg,#E0B36A,#FFE3B0)}
+.st{display:none;align-self:flex-start;margin-top:4px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.st.done{display:inline-block;color:#1a1408;background:linear-gradient(135deg,var(--gold2),#E0B36A)}
+.st.part{display:inline-block;color:var(--gold);border:1px solid rgba(217,185,138,.5)}
+@media (max-width:520px){.th{width:100%}}
+</style></head><body><canvas id="x-silk" aria-hidden="true"></canvas><main class="wrap">
 <p class="eyebrow">دانلود</p>
 <h1>آموزش چند رسانه‌ای <span>اعتبار اسنادی داخلی ریالی</span></h1>
 <p class="lead">۷ قسمت ویدیویی</p>
 <ul>
 <li class="item" style="--d:0.08s">
-  <span class="num">۰۱</span>
-  <div class="meta"><strong>قسمت ۱</strong><small>حجم <bdi>۹۸</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۳۴</bdi></small></div>
+  <div class="th" data-n="1"><img src="thumbs/part-1.jpg" alt="قسمت ۱" loading="lazy"><span class="n">۰۱</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۱</strong><span class="st" data-n="1"></span><small>حجم <bdi>۹۸</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۳۴</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-1.mp4" data-src="files/LC-Sarmayeh-Part-1.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-1.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.16s">
-  <span class="num">۰۲</span>
-  <div class="meta"><strong>قسمت ۲</strong><small>حجم <bdi>۹۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="th" data-n="2"><img src="thumbs/part-2.jpg" alt="قسمت ۲" loading="lazy"><span class="n">۰۲</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۲</strong><span class="st" data-n="2"></span><small>حجم <bdi>۹۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-2.mp4" data-src="files/LC-Sarmayeh-Part-2.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-2.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.24s">
-  <span class="num">۰۳</span>
-  <div class="meta"><strong>قسمت ۳</strong><small>حجم <bdi>۷۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="th" data-n="3"><img src="thumbs/part-3.jpg" alt="قسمت ۳" loading="lazy"><span class="n">۰۳</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۳</strong><span class="st" data-n="3"></span><small>حجم <bdi>۷۹</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-3.mp4" data-src="files/LC-Sarmayeh-Part-3.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-3.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.32s">
-  <span class="num">۰۴</span>
-  <div class="meta"><strong>قسمت ۴</strong><small>حجم <bdi>۸۱</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="th" data-n="4"><img src="thumbs/part-4.jpg" alt="قسمت ۴" loading="lazy"><span class="n">۰۴</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۴</strong><span class="st" data-n="4"></span><small>حجم <bdi>۸۱</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-4.mp4" data-src="files/LC-Sarmayeh-Part-4.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-4.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.40s">
-  <span class="num">۰۵</span>
-  <div class="meta"><strong>قسمت ۵</strong><small>حجم <bdi>۷۲</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="th" data-n="5"><img src="thumbs/part-5.jpg" alt="قسمت ۵" loading="lazy"><span class="n">۰۵</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۵</strong><span class="st" data-n="5"></span><small>حجم <bdi>۷۲</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-5.mp4" data-src="files/LC-Sarmayeh-Part-5.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-5.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.48s">
-  <span class="num">۰۶</span>
-  <div class="meta"><strong>قسمت ۶</strong><small>حجم <bdi>۹۵</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
+  <div class="th" data-n="6"><img src="thumbs/part-6.jpg" alt="قسمت ۶" loading="lazy"><span class="n">۰۶</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۶</strong><span class="st" data-n="6"></span><small>حجم <bdi>۹۵</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۳:۰۷</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-6.mp4" data-src="files/LC-Sarmayeh-Part-6.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-6.mp4" download>دانلود</a></div>
 </li>
 <li class="item" style="--d:0.56s">
-  <span class="num">۰۷</span>
-  <div class="meta"><strong>قسمت ۷</strong><small>حجم <bdi>۹۷</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۲۶</bdi></small></div>
+  <div class="th" data-n="7"><img src="thumbs/part-7.jpg" alt="قسمت ۷" loading="lazy"><span class="n">۰۷</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۷</strong><span class="st" data-n="7"></span><small>حجم <bdi>۹۷</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۴</bdi> ساعت <bdi>۱۲:۲۶</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-Part-7.mp4" data-src="files/LC-Sarmayeh-Part-7.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-Part-7.mp4" download>دانلود</a></div>
 </li>
 </ul>
-<p class="note">برای ذخیره روی «دانلود» بزنید؛ «پخش» ویدیو را در مرورگر باز می‌کند.</p>
+<p class="note" hidden>برای ذخیره روی «دانلود» بزنید؛ «پخش» ویدیو را در مرورگر باز می‌کند.</p>
 </main><div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog"><div class="pm-head"><span id="pmT"></span><button class="pm-x" id="pmX" aria-label="بستن">×</button></div><div class="pm-stage"><video id="pmV" controls playsinline preload="auto"></video><div class="pm-load" id="pmL"><div class="pm-ring"><svg width="110" height="110"><defs><linearGradient id="pmg"><stop offset="0" stop-color="#E0B36A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="50"/><circle class="fg" id="pmC" cx="55" cy="55" r="50"/></svg><div class="pm-pct" id="pmP">۰٪</div></div><div class="pm-lt" id="pmLT">در حال بارگذاری…</div><div class="pm-bar"><i id="pmB"></i></div></div></div></div></div>
 <script>
 (function(){var m=document.getElementById('pm'),v=document.getElementById('pmV'),t=document.getElementById('pmT');
@@ -112,5 +127,171 @@ v.addEventListener('waiting',function(){show('در حال بارگذاری…')}
 v.addEventListener('playing',hide);v.addEventListener('canplay',function(){if(!v.paused)hide()});
 v.addEventListener('pause',function(){if(v.readyState>=3)hide()});
 })();
+
+(function(){var v=document.getElementById('pmV'),cur=0,last=0;
+var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+var mmss=function(s){s=Math.floor(s);return fa(Math.floor(s/60)+':'+('0'+s%60).slice(-2))};
+function g(n){try{return JSON.parse(localStorage.getItem('lc-'+n)||'null')}catch(e){return null}}
+function sv(n,o){try{localStorage.setItem('lc-'+n,JSON.stringify(o))}catch(e){}}
+function paint(){document.querySelectorAll('.st').forEach(function(el){var n=el.dataset.n,o=g(n),bar=document.querySelector('.th[data-n="'+n+'"] .pr i');el.className='st';el.textContent='';bar.style.width='0';
+if(!o)return;if(o.done){el.className='st done';el.textContent='✓ دیده‌شده';bar.style.width='100%'}else if(o.t>5){el.className='st part';el.textContent='ادامه از '+mmss(o.t);bar.style.width=(o.d?o.t/o.d*100:0)+'%'}})}
+paint();
+document.querySelectorAll('.th').forEach(function(t){t.addEventListener('click',function(){t.closest('.item').querySelector('.play').click()})});
+document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(){cur=+a.dataset.src.match(/Part-(\d)/)[1]})});
+v.addEventListener('loadedmetadata',function(){var o=g(cur);if(o&&!o.done&&o.t>5&&o.t<v.duration-3){v.currentTime=o.t}});
+v.addEventListener('timeupdate',function(){if(!cur||!v.duration)return;var now=Date.now();if(now-last<2000)return;last=now;var o=g(cur)||{};if(v.currentTime/v.duration>.95)o.done=true;o.t=v.currentTime;o.d=v.duration;sv(cur,o)});
+v.addEventListener('ended',function(){var o=g(cur)||{};o.done=true;o.t=0;sv(cur,o);paint()});
+v.addEventListener('pause',function(){if(!cur||!v.duration)return;var o=g(cur)||{};o.t=v.currentTime;o.d=v.duration;if(v.currentTime/v.duration>.95)o.done=true;sv(cur,o);paint()});
+document.getElementById('pmX').addEventListener('click',function(){setTimeout(paint,50)});
+document.getElementById('pm').addEventListener('click',function(){setTimeout(paint,50)});
+})();
 </script>
+<script id="x-silk-fs" type="x-shader/x-fragment">
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec2 uRes;      /* canvas size, device px */
+      uniform float uTime;    /* seconds of motion (stops while hidden) */
+      uniform float uScroll;  /* chapter position, 0 at the first chapter to 1 at the last, smoothed */
+      uniform float uGold;    /* gold vs blue balance, 0..1 */
+      uniform vec3 uLight;    /* golden light under the silk: xy in p units, z strength 0..1 */
+      float h(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
+      float fbm(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 3; i++) { s += a * n(p); p = p * 2.07 + 9.2; a *= .5; } return s; }
+      mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+      void main() {
+        vec2 uv = gl_FragCoord.xy / uRes, p = (gl_FragCoord.xy - .5 * uRes) / min(uRes.x, uRes.y);
+        float t = uTime * .06, s = uScroll;
+        /* the light: a wide soft falloff (~30% of the screen's width); the ribbons near it lean gently toward it */
+        float on = smoothstep(0., 1., uLight.z), R = .3 * uRes.x / min(uRes.x, uRes.y);
+        vec2 dl = uLight.xy - p;
+        float lit = exp(-dot(dl, dl) / (R * R)) * on;
+        p += dl * lit * .16;
+        /* the whole drape turns and drifts with the chapters */
+        p = rot(-.85 + .2 * sin(s * 1.15) + .04 * sin(t * .7)) * p;
+        p += vec2(.12 * sin(s * .8), .05 * cos(s * 1.3));
+        /* domain warp: the slow wind folding the fabric */
+        vec2 w = vec2(fbm(p * 1.1 + vec2(t, s * .3)), fbm(p * 1.1 + vec2(4.1 - t * .8, 1.7 + s * .2)));
+        vec2 q = p + (w - .5) * .62;
+        /* champagne gold (#FFE3B0 core, #E0B36A body) and silver-blue (#BFD6F2 core, #7FA6D6 body) */
+        vec3 gC = vec3(1., .89, .69), gB = vec3(.88, .70, .42), bC = vec3(.75, .84, .95), bB = vec3(.50, .65, .84), col = vec3(0);
+        for (int i = 0; i < 5; i++) {
+          float k = float(i), g = mod(k, 2.), x = q.x * (.9 + .12 * k);
+          float c = .32 * sin(x * 1.4 + t * 2.3 + k * 1.9 + s * .6) + .14 * sin(x * 2.9 - t * 1.7 + k * 4.3 - s * .4) + (k - 2.) * .13 - .14 + .08 * sin(s * .9 + k);
+          float d = q.y - c;
+          float tw = abs(sin(x * 1.1 + t * 1.5 + k * 2.7 + s * .5));   /* twist: the band pinches where it turns over */
+          float wd = .05 + .16 * tw;
+          float env = exp(-d * d / (wd * wd));
+          float fib = .72 + .28 * sin(d / wd * 13. + n(vec2(x * 2.6, k * 7.)) * 6.);   /* silk fibres */
+          float e = (d - wd * .5) / (wd * .22), crest = exp(-e * e);   /* lit fold edge */
+          float glow = exp(-d * d / (wd * wd * 7.));
+          float pinch = .55 + .2 / (.22 + tw), bal = g < .5 ? .6 + .7 * uGold : 1.3 - .7 * uGold;
+          vec3 body = g < .5 ? gB : bB, core = g < .5 ? gC : bC;
+          col += (body * env * fib * .8 + core * (crest * .9 + env * env * .35) + vec3(1., .98, .95) * crest * crest * pinch * .3 + body * glow * .16) * pinch * bal;
+        }
+        /* lit from beneath: only the silk brightens, toward warm gold (#FFD9A0), its highlights toward near-white */
+        float lum = dot(col, vec3(.3, .55, .15));
+        col = mix(col, vec3(1., .85, .63) * lum * 1.15, lit * .55) * (1. + 1.3 * lit) + vec3(1., .97, .9) * lum * lum * lit * .5;
+        col = 1. - exp(-col * 1.5);
+        /* keep the upper right dark, where the text sits */
+        float calm = smoothstep(.1, .9, length((uv - 1.) * vec2(1., 1.25)));
+        col *= mix(.1, 1., calm) * (1. - .25 * length(uv - .5));
+        col += vec3(.011, .011, .013) + (h(gl_FragCoord.xy + fract(uTime * 7.3) * 91.) - .5) * .035;
+        gl_FragColor = vec4(col, 1.);
+      }
+    </script>
+<script>
+      /* the silk background: one fragment shader on a full-screen triangle.
+         window.xSilk = { canvas, gl, program, uniforms, state, render }; a finger or cursor glows golden under the silk. */
+      (function () {
+        var doc = document, cv = doc.getElementById("x-silk");
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var gl = null;
+        try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" }) || cv.getContext("experimental-webgl"); } catch (e) {}
+        var fail = function () { if (cv) cv.remove(); window.xSilk = null; };
+        if (!gl) return fail();
+        var sh = function (type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+        var vs = sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}");
+        var fs = sh(gl.FRAGMENT_SHADER, doc.getElementById("x-silk-fs").textContent);
+        if (!vs || !fs) return fail();
+        var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return fail();
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        var aLoc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+        var U = {}; ["uRes", "uTime", "uScroll", "uGold", "uLight"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+        var S = { time: 40, scroll: 0, gold: 0.6 };
+
+        /* the golden light: the finger or cursor sets a target (p units: centre 0, shorter side 1, y up); the light glides
+           after it (~0.15 per frame), fades in while held and out over ~1.5 s once lifted. Passive; off under reduced motion. */
+        var L = { x: 0, y: 0, tx: 0, ty: 0, on: 0, down: false };
+        var aim = function (cx, cy) {
+          var iw = window.innerWidth, ih = window.innerHeight, m = Math.min(iw, ih);
+          L.tx = (cx - iw / 2) / m; L.ty = (ih / 2 - cy) / m;
+          if (L.on < 0.02) { L.x = L.tx; L.y = L.ty; }
+          L.down = true; kick();
+        };
+        var lift = function () { L.down = false; };
+        if (!still) {
+          var opt = { passive: true };
+          window.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") aim(e.clientX, e.clientY); }, opt);
+          doc.addEventListener("mouseleave", lift, opt);
+          window.addEventListener("touchstart", function (e) { var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, opt);
+          window.addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, opt);
+          window.addEventListener("touchend", function (e) { if (!e.touches.length) lift(); }, opt);
+          window.addEventListener("touchcancel", lift, opt);
+        }
+        var stepLight = function (dt) {
+          var k = 1 - Math.pow(0.85, dt * 60);
+          L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k;
+          L.on = L.down ? Math.min(1, L.on + dt * 2.5) : Math.max(0, L.on - dt / 1.5);
+        };
+
+        /* chapter position from the scroll, and the gold/blue balance per chapter (۰۰ … ۰۱) */
+        var chs = [].slice.call(doc.querySelectorAll(".x-ch")), tops = [], vh = 1, GOLD = [0.62, 0.56];
+        var place = function () { var sy = window.scrollY || 0; vh = window.innerHeight; tops = chs.map(function (c) { return c.getBoundingClientRect().top + sy; }); };
+        var depth = function () {
+          var mid = (window.scrollY || 0) + vh * 0.4, n = tops.length;
+          if (!n || mid <= tops[0]) return 0;
+          for (var i = 0; i < n - 1; i++) if (mid < tops[i + 1]) return i + (mid - tops[i]) / Math.max(1, tops[i + 1] - tops[i]);
+          return n - 1;
+        };
+        var goldAt = function (f) { var i = Math.min(GOLD.length - 2, Math.floor(f)), k = Math.min(1, f - i); k = k * k * (3 - 2 * k); return GOLD[i] + (GOLD[i + 1] - GOLD[i]) * k; };
+
+        var size = function () {
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.round(window.innerWidth * dpr), H = Math.round(window.innerHeight * dpr);
+          if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+        };
+        var render = function () {
+          gl.viewport(0, 0, cv.width, cv.height);
+          gl.uniform2f(U.uRes, cv.width, cv.height);
+          gl.uniform1f(U.uTime, S.time); gl.uniform1f(U.uScroll, S.scroll); gl.uniform1f(U.uGold, S.gold);
+          gl.uniform3f(U.uLight, L.x, L.y, L.on);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        var raf = 0, last = 0, lost = false;
+        var frame = function (now) {
+          raf = 0;
+          var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+          var f = depth();
+          if (still) { S.scroll = f; } else { S.time += dt; S.scroll += (f - S.scroll) * Math.min(1, dt * 1.6); }
+          S.gold = goldAt(S.scroll);
+          if (!still && dt) stepLight(dt);
+          render();
+          if (!still && !doc.hidden && !lost) raf = requestAnimationFrame(frame);
+        };
+        var kick = function () { if (!raf && !lost) { last = 0; raf = requestAnimationFrame(frame); } };
+        place(); size(); S.scroll = depth();
+        window.addEventListener("resize", function () { place(); size(); kick(); });
+        window.addEventListener("load", function () { place(); kick(); });
+        if (window.ResizeObserver) new ResizeObserver(function () { place(); }).observe(doc.body);
+        doc.addEventListener("visibilitychange", function () { if (doc.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
+        cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; cv.style.display = "none"; });
+        window.xSilk = { canvas: cv, gl: gl, program: pr, uniforms: U, state: S, render: kick, still: still };
+        kick();
+      })();
+    </script>
 </body></html>
