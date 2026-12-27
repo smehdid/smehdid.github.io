@@ -4,6 +4,8 @@ def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').rea
 FULL={1:'1S0xDJ8f-5JLAXrtZtbinoB6vKM-uPGMY',2:'10AgaPvqCTp_Mwz-14JT1VDa6rGetSxgt',3:'1cL78r2btM-cOQCfh6zrKcA9xXhMRUkZd',4:'16MAG4kLWWe5Q3nEU6ILiu2LTBHETr6Zs',5:'189CJdIke8kh1kr70ZIclGJONJSDfg5mT',6:'1JvQejKkE4xxEl_jMIu7pjkP0HrREUDY2',7:'1X5PWYSWWjJMZzl0C7JhgX5u3K4ltGFNh'}
 LITE={1:'1o5ICZY3a8aNlnVqPL-m2XKAabcGbesaf',2:'1KPZWt20xSSB_L_1xrFwGbewzeahn-t05',3:'1ttnoRZs-py5AJTJK2D2821rY4TW-VHMo',4:'1Rkfr0TXVvJd3gwuRCgOFKdRAOtFVxblM',5:'18w7QQP3GzTOWCPyxfPYM6sGTzx6eDAB9',6:'19Dt8dNWg8lB3Fg4YgRk0LgwpZMdC2YH4',7:'1bnjvoskJ2APENWEDPg1aUZV0rOw1KunJ'}
 # home
+if not os.path.exists('/tmp/r.webp'):
+    _m=re.search(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',open(f'{R}/gas/home.html').read());open('/tmp/r.webp','wb').write(base64.b64decode(_m.group(1)))
 h=open(f'{R}/index.html').read()
 h=h.replace('<link rel="stylesheet" href="hark-hero.css" />','<style>'+open(f'{R}/hark-hero.css').read()+'</style>')
 h=h.replace('<link rel="stylesheet" href="hark.css" />','<style>'+open(f'{R}/hark.css').read()+'</style>')

@@ -120,6 +120,7 @@ h1{max-width:100%;overflow:hidden}
 @media (max-width:520px){.wrap{padding-top:40px}.item{padding:14px;gap:12px}.meta small{font-size:12px;line-height:1.9}}
 
 .pm-btns{display:flex;gap:8px}.pm-fs{display:flex;align-items:center;justify-content:center}.pm-fs:hover{transform:none}
+.pm-hint{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:4;background:rgba(0,0,0,.75);color:#F3E2C2;border:1px solid rgba(217,185,138,.4);padding:8px 14px;border-radius:20px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s}.pm-hint.on{opacity:1}.pm.full .pm-box{position:relative}
 .pm.full{padding:0;background:#000}
 .pm.full .pm-box{width:100vw;height:100dvh;max-width:none;border-radius:0;padding:0;border:0;display:flex;flex-direction:column;background:#000}
 .pm.full .pm-head{position:absolute;top:0;left:0;right:0;z-index:3;padding:12px 14px;background:linear-gradient(#000a,transparent)}
@@ -407,19 +408,24 @@ v.addEventListener('loadstart',arm);
 ['loadeddata','canplay','playing'].forEach(function(e){v.addEventListener(e,function(){clearTimeout(tm);if(e!=='loadeddata'||v.paused)L.classList.add('off')})});
 v.addEventListener('error',function(){clearTimeout(tm);T.textContent='پخش در این مرورگر ممکن نشد؛ «دانلود» را بزنید'});
 })();</script>
-<script>(function(){var m=document.getElementById('pm'),box=m.querySelector('.pm-stage'),v=document.getElementById('pmV'),F=document.getElementById('pmF');
+<script>(function(){var m=document.getElementById('pm'),box=m.querySelector('.pm-box'),v=document.getElementById('pmV'),F=document.getElementById('pmF');
+var IN='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg>',OUT='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 1v4H1M15 5h-4V1M11 15v-4h4M1 11h4v4"/></svg>';
+var H=document.createElement('div');H.className='pm-hint';box.appendChild(H);var ht;
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function sync(){var on=!!fsEl()||m.classList.contains('fk');m.classList.toggle('full',on);F.innerHTML=on?OUT:IN;F.setAttribute('aria-label',on?'خروج از تمام‌صفحه':'تمام‌صفحه');F.title=on?'خروج از تمام‌صفحه':'تمام‌صفحه';
+ clearTimeout(ht);if(on){H.textContent='برای خروج از تمام‌صفحه، دوباره همین دکمه را بزنید'+(window.matchMedia('(pointer:fine)').matches?' یا کلید Esc':'');H.classList.add('on');ht=setTimeout(function(){H.classList.remove('on')},3500)}else H.classList.remove('on')}
+document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+function exitAll(){m.classList.remove('fk');if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);try{screen.orientation.unlock()}catch(e){}sync()}
 F.addEventListener('click',function(){
- if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
- if(m.classList.contains('full')){m.classList.remove('full');try{screen.orientation.unlock()}catch(e){}return}
+ if(fsEl()||m.classList.contains('fk')){exitAll();return}
  var el=box,rq=el.requestFullscreen||el.webkitRequestFullscreen,ok=false;
  if(rq&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{var r=rq.call(el);ok=true;if(r&&r.then)r.then(lock,function(){fake()})}catch(e){ok=false}}
- else if(v.webkitEnterFullscreen){try{v.webkitEnterFullscreen();ok=true}catch(e){}}
+ else if(v.webkitEnterFullscreen&&!m.classList.contains('gd')){try{v.webkitEnterFullscreen();ok=true}catch(e){}}
  if(!ok)fake();
- function fake(){m.classList.add('full');lock()}
+ function fake(){m.classList.add('fk');sync();lock()}
  function lock(){try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}}
 });
-document.getElementById('pmX').addEventListener('click',function(){m.classList.remove('full');if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)});
+document.getElementById('pmX').addEventListener('click',exitAll);
 })();</script>
 <script>(function(){if(!window.matchMedia('(max-width:820px), (pointer:coarse)').matches)return;
 document.querySelectorAll('.q').forEach(function(q){q.textContent='۷۲۰p'});
