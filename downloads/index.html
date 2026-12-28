@@ -180,8 +180,8 @@ h1{max-width:100%;overflow:hidden}
 <ul id="v11list">
 <li class="item" style="--d:0.08s">
   <div class="th" data-n="v11-1"><img src="thumbs/v11-part-1.jpg" alt="قسمت ۱" loading="lazy"><span class="n">۰۱</span><span class="pi"></span><span class="pr"><i></i></span></div>
-  <div class="meta"><strong>قسمت ۱<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="v11-1"></span><small>حجم <bdi class="sz" data-full="۹۳" data-lite="۵۹">۹۳</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۷</bdi> ساعت <bdi>۲۳:۰۱</bdi></small></div>
-  <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-v11-Part-01.mp4" data-src="files/LC-Sarmayeh-v11-Part-01.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-v11-Part-01.mp4" download>دانلود</a></div>
+  <div class="meta"><strong>قسمت ۱<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="v11-1"></span><small>حجم <bdi class="sz" data-full="۹۳" data-lite="۵۹">۹۳</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۸</bdi> ساعت <bdi>۰۱:۳۶</bdi></small></div>
+  <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-v11b-Part-01.mp4" data-src="files/LC-Sarmayeh-v11b-Part-01.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-v11b-Part-01.mp4" download>دانلود</a></div>
 </li>
 </ul>
 <p class="note" hidden>برای ذخیره روی «دانلود» بزنید؛ «پخش» ویدیو را در مرورگر باز می‌کند.</p>
@@ -214,7 +214,7 @@ function paint(){document.querySelectorAll('.st').forEach(function(el){var n=el.
 if(!o)return;if(o.done){el.className='st done';el.textContent='✓ دیده‌شده';bar.style.width='100%'}else if(o.t>5){el.className='st part';el.textContent='ادامه از '+mmss(o.t);bar.style.width=(o.d?o.t/o.d*100:0)+'%'}})}
 paint();
 document.querySelectorAll('.th').forEach(function(t){t.addEventListener('click',function(){t.closest('.item').querySelector('.play').click()})});
-document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(){var m11=a.dataset.src.match(/v11-Part-(\d+)/);cur=m11?'v11-'+(+m11[1]):+a.dataset.src.match(/Part-(\d)/)[1]})});
+document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(){var m11=a.dataset.src.match(/v11[a-z]?-Part-(\d+)/);cur=m11?'v11-'+(+m11[1]):+a.dataset.src.match(/Part-(\d)/)[1]})});
 v.addEventListener('loadedmetadata',function(){var o=g(cur);if(o&&!o.done&&o.t>5&&o.t<v.duration-3){v.currentTime=o.t}});
 v.addEventListener('timeupdate',function(){if(!cur||!v.duration)return;var now=Date.now();if(now-last<2000)return;last=now;var o=g(cur)||{};if(v.currentTime/v.duration>.95)o.done=true;o.t=v.currentTime;o.d=v.duration;sv(cur,o)});
 v.addEventListener('ended',function(){var o=g(cur)||{};o.done=true;o.t=0;sv(cur,o);paint()});
