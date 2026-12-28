@@ -3,6 +3,8 @@ R='/workspace/work/ghsite'
 def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 FULL={1:'1S0xDJ8f-5JLAXrtZtbinoB6vKM-uPGMY',2:'10AgaPvqCTp_Mwz-14JT1VDa6rGetSxgt',3:'1cL78r2btM-cOQCfh6zrKcA9xXhMRUkZd',4:'16MAG4kLWWe5Q3nEU6ILiu2LTBHETr6Zs',5:'189CJdIke8kh1kr70ZIclGJONJSDfg5mT',6:'1JvQejKkE4xxEl_jMIu7pjkP0HrREUDY2',7:'1X5PWYSWWjJMZzl0C7JhgX5u3K4ltGFNh'}
 LITE={1:'1o5ICZY3a8aNlnVqPL-m2XKAabcGbesaf',2:'1KPZWt20xSSB_L_1xrFwGbewzeahn-t05',3:'1ttnoRZs-py5AJTJK2D2821rY4TW-VHMo',4:'1Rkfr0TXVvJd3gwuRCgOFKdRAOtFVxblM',5:'18w7QQP3GzTOWCPyxfPYM6sGTzx6eDAB9',6:'19Dt8dNWg8lB3Fg4YgRk0LgwpZMdC2YH4',7:'1bnjvoskJ2APENWEDPg1aUZV0rOw1KunJ'}
+V11F={1:'1TiB8H1II3G-A0xbQIxpJ7X_hHVeqKo6p'}
+V11L={1:'12Ps6Qhl_0Y7t9ueQH5zp2rvKjbjRhpHA'}
 # home
 if not os.path.exists('/tmp/r.webp'):
     _m=re.search(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',open(f'{R}/gas/home.html').read());open('/tmp/r.webp','wb').write(base64.b64decode(_m.group(1)))
@@ -20,6 +22,10 @@ for i in range(1,8):
     d=d.replace(f'src="thumbs/part-{i}.jpg"','src="'+b64(f'{R}/downloads/thumbs/part-{i}.jpg','image/jpeg')+'"')
     d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-Part-{i}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?export=download&id={FULL[i]}" data-lite="https://drive.google.com/uc?export=download&id={LITE[i]}" target="_blank" rel="noopener">')
     d=d.replace(f'href="files/LC-Sarmayeh-Part-{i}.mp4" data-src=',f'href="#" data-fid="{FULL[i]}" data-src=')
+for i in V11F:
+    d=d.replace(f'src="thumbs/v11-part-{i}.jpg"','src="'+b64(f'{R}/downloads/thumbs/v11-part-{i}.jpg','image/jpeg')+'"')
+    d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-v11-Part-{i:02d}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?export=download&id={V11F[i]}" data-lite="https://drive.google.com/uc?export=download&id={V11L[i]}" target="_blank" rel="noopener">')
+    d=d.replace(f'href="files/LC-Sarmayeh-v11-Part-{i:02d}.mp4" data-src=',f'href="#" data-fid="{V11F[i]}" data-src=')
 d=d.replace("a.href=a.getAttribute('href').replace('.mp4','-720.mp4')","a.href=a.dataset.lite").replace("document.querySelectorAll('a[download]')","document.querySelectorAll('a.dl')")
 css='<style>#pmI{display:none;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.pm.gd #pmV,.pm.gd #pmL{display:none!important}.pm.gd #pmI{display:block}.pm.full.gd #pmI{height:100%;aspect-ratio:auto;border-radius:0}</style>'
 d=d.replace('</head>',css+'</head>',1)
