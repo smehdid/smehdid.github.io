@@ -1,8 +1,8 @@
 import base64,re,os,json
 R='/workspace/work/ghsite'
 def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').read()).decode()
-FULL={1:'1S0xDJ8f-5JLAXrtZtbinoB6vKM-uPGMY',2:'10AgaPvqCTp_Mwz-14JT1VDa6rGetSxgt',3:'1cL78r2btM-cOQCfh6zrKcA9xXhMRUkZd',4:'16MAG4kLWWe5Q3nEU6ILiu2LTBHETr6Zs',5:'189CJdIke8kh1kr70ZIclGJONJSDfg5mT',6:'1JvQejKkE4xxEl_jMIu7pjkP0HrREUDY2',7:'1X5PWYSWWjJMZzl0C7JhgX5u3K4ltGFNh'}
-LITE={1:'1o5ICZY3a8aNlnVqPL-m2XKAabcGbesaf',2:'1KPZWt20xSSB_L_1xrFwGbewzeahn-t05',3:'1ttnoRZs-py5AJTJK2D2821rY4TW-VHMo',4:'1Rkfr0TXVvJd3gwuRCgOFKdRAOtFVxblM',5:'18w7QQP3GzTOWCPyxfPYM6sGTzx6eDAB9',6:'19Dt8dNWg8lB3Fg4YgRk0LgwpZMdC2YH4',7:'1bnjvoskJ2APENWEDPg1aUZV0rOw1KunJ'}
+FULL={}  # v10 parts removed from site 2026-12-29 (only latest version kept)
+LITE={}
 V11F={1:'1eAP9JRF3ny4al9h6gvTK7S4labi6Akoq'}
 V11T={1:'v11b'}
 V11L={1:'1Wcn91bNHn61GSirPx9vnABqGNMhXtKid'}
@@ -19,7 +19,7 @@ h=re.sub(r'(<a [^>]*href="(?:https|mailto)[^"]*")',r'\1 target="_blank"',h)
 open(f'{R}/gas/home.html','w').write(h)
 # downloads
 d=open(f'{R}/downloads/index.html').read()
-for i in range(1,8):
+for i in FULL:
     d=d.replace(f'src="thumbs/part-{i}.jpg"','src="'+b64(f'{R}/downloads/thumbs/part-{i}.jpg','image/jpeg')+'"')
     d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-Part-{i}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?export=download&id={FULL[i]}" data-lite="https://drive.google.com/uc?export=download&id={LITE[i]}" target="_blank" rel="noopener">')
     d=d.replace(f'href="files/LC-Sarmayeh-Part-{i}.mp4" data-src=',f'href="#" data-fid="{FULL[i]}" data-src=')
