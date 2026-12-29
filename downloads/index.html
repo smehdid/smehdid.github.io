@@ -145,6 +145,11 @@ h1{max-width:100%;overflow:hidden}
   <div class="meta"><strong>قسمت ۱<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="v11-1"></span><small>حجم <bdi class="sz" data-full="۹۳" data-lite="۵۹">۹۳</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۸</bdi> ساعت <bdi>۰۸:۲۳</bdi></small></div>
   <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-v11b-Part-01.mp4" data-src="files/LC-Sarmayeh-v11b-Part-01.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-v11b-Part-01.mp4" download>دانلود</a></div>
 </li>
+<li class="item" style="--d:0.16s">
+  <div class="th" data-n="v11-2"><img src="thumbs/v11-part-2.jpg" alt="قسمت ۲" loading="lazy"><span class="n">۰۲</span><span class="pi"></span><span class="pr"><i></i></span></div>
+  <div class="meta"><strong>قسمت ۲<span class="q">۱۰۸۰p</span></strong><span class="st" data-n="v11-2"></span><small>حجم <bdi class="sz" data-full="۹۴" data-lite="۶۷">۹۴</bdi> مگابایت · آخرین تغییر <bdi>۱۴۰۵/۱۰/۰۸</bdi> ساعت <bdi>۱۰:۴۱</bdi></small></div>
+  <div class="acts"><a class="btn ghost play" href="files/LC-Sarmayeh-v11b2-Part-02.mp4" data-src="files/LC-Sarmayeh-v11b2-Part-02.mp4">پخش</a><a class="btn" href="files/LC-Sarmayeh-v11b2-Part-02.mp4" download>دانلود</a></div>
+</li>
 </ul>
 <p class="note" hidden>برای ذخیره روی «دانلود» بزنید؛ «پخش» ویدیو را در مرورگر باز می‌کند.</p>
 </main><div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog"><div class="pm-head"><span id="pmT"></span><span class="pm-btns"><button class="pm-x pm-fs" id="pmF" aria-label="تمام‌صفحه"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg></button><button class="pm-x" id="pmX" aria-label="بستن">×</button></span></div><div class="pm-stage"><video id="pmV" controls playsinline preload="auto"></video><div class="pm-load" id="pmL"><div class="pm-ring"><svg width="110" height="110"><defs><linearGradient id="pmg"><stop offset="0" stop-color="#E0B36A"/><stop offset="1" stop-color="#FFE3B0"/></linearGradient></defs><circle class="bg" cx="55" cy="55" r="50"/><circle class="fg" id="pmC" cx="55" cy="55" r="50"/></svg><div class="pm-pct" id="pmP">۰٪</div></div><div class="pm-lt" id="pmLT">در حال بارگذاری…</div><div class="pm-bar"><i id="pmB"></i></div></div></div></div></div>
@@ -176,7 +181,7 @@ function paint(){document.querySelectorAll('.st').forEach(function(el){var n=el.
 if(!o)return;if(o.done){el.className='st done';el.textContent='✓ دیده‌شده';bar.style.width='100%'}else if(o.t>5){el.className='st part';el.textContent='ادامه از '+mmss(o.t);bar.style.width=(o.d?o.t/o.d*100:0)+'%'}})}
 paint();
 document.querySelectorAll('.th').forEach(function(t){t.addEventListener('click',function(){t.closest('.item').querySelector('.play').click()})});
-document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(){var m11=a.dataset.src.match(/v11[a-z]?-Part-(\d+)/);cur=m11?'v11-'+(+m11[1]):+a.dataset.src.match(/Part-(\d)/)[1]})});
+document.querySelectorAll('.play').forEach(function(a){a.addEventListener('click',function(){var m11=a.dataset.src.match(/v11[a-z0-9]*-Part-(\d+)/);cur=m11?'v11-'+(+m11[1]):+a.dataset.src.match(/Part-(\d)/)[1]})});
 v.addEventListener('loadedmetadata',function(){var o=g(cur);if(o&&!o.done&&o.t>5&&o.t<v.duration-3){v.currentTime=o.t}});
 v.addEventListener('timeupdate',function(){if(!cur||!v.duration)return;var now=Date.now();if(now-last<2000)return;last=now;var o=g(cur)||{};if(v.currentTime/v.duration>.95)o.done=true;o.t=v.currentTime;o.d=v.duration;sv(cur,o)});
 v.addEventListener('ended',function(){var o=g(cur)||{};o.done=true;o.t=0;sv(cur,o);paint()});

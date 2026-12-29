@@ -3,9 +3,9 @@ R='/workspace/work/ghsite'
 def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 FULL={}  # v10 parts removed from site 2026-12-29 (only latest version kept)
 LITE={}
-V11F={1:'1eAP9JRF3ny4al9h6gvTK7S4labi6Akoq'}
-V11T={1:'v11b'}
-V11L={1:'1Wcn91bNHn61GSirPx9vnABqGNMhXtKid'}
+V11F={1:'1eAP9JRF3ny4al9h6gvTK7S4labi6Akoq',2:'1KVMQ6V06emebu17f0AMwBeP4l_tzO03H'}
+V11T={1:'v11b',2:'v11b2'}
+V11L={1:'1Wcn91bNHn61GSirPx9vnABqGNMhXtKid',2:'134q2cRqmzUDitmP5zmqbgjCsfKwCpqaf'}
 # home
 if not os.path.exists('/tmp/r.webp'):
     _m=re.search(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',open(f'{R}/gas/home.html').read());open('/tmp/r.webp','wb').write(base64.b64decode(_m.group(1)))
