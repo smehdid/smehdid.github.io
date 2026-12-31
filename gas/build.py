@@ -3,9 +3,9 @@ R='/workspace/work/ghsite'
 def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 FULL={}  # v10 parts removed from site 2026-12-29 (only latest version kept)
 LITE={}
-V11F={1:'1eAP9JRF3ny4al9h6gvTK7S4labi6Akoq',2:'1zPBBSS-K7onkBD_AwaQNFudMWo1V8cTs',3:'1B6-cIu2fUQ207OuOUZU8vFeP0Jikvtqh',4:'1We31psPCiVr9KQ2D2TI8nunrr3iRSo7Q',5:'172Zd41qCowTi40-Vm1jPacpInZMIZO8o'}
-V11T={1:'v11b',2:'v11b3',3:'v11d',4:'v11',5:'v11c'}
-V11L={1:'1Wcn91bNHn61GSirPx9vnABqGNMhXtKid',2:'1nGZHraROMyMu--mAVhgqdJ6C_BeGs-e2',3:'15QXEsXq0qzuQFpSFFtCX2II3kVCNHcw5',4:'10j20o8F6lIQkxhjpA-Ekyd67iTfAmp3Y',5:'1NeybDFqJ15-0sZGBxepAon0lEIqgYwdX'}
+V11F={1:'1eAP9JRF3ny4al9h6gvTK7S4labi6Akoq',2:'1zPBBSS-K7onkBD_AwaQNFudMWo1V8cTs',3:'1B6-cIu2fUQ207OuOUZU8vFeP0Jikvtqh',4:'1We31psPCiVr9KQ2D2TI8nunrr3iRSo7Q',5:'1eXN79kX0f9suMmHe5BGq53tJgLIyVFEh'}
+V11T={1:'v11b',2:'v11b3',3:'v11d',4:'v11',5:'v11f'}
+V11L={1:'1Wcn91bNHn61GSirPx9vnABqGNMhXtKid',2:'1nGZHraROMyMu--mAVhgqdJ6C_BeGs-e2',3:'15QXEsXq0qzuQFpSFFtCX2II3kVCNHcw5',4:'10j20o8F6lIQkxhjpA-Ekyd67iTfAmp3Y',5:'1JObb6hsqqgLE6Wy5oKiBir0TWGEqR8mJ'}
 # home
 if not os.path.exists('/tmp/r.webp'):
     _m=re.search(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',open(f'{R}/gas/home.html').read());open('/tmp/r.webp','wb').write(base64.b64decode(_m.group(1)))
@@ -21,11 +21,11 @@ open(f'{R}/gas/home.html','w').write(h)
 d=open(f'{R}/downloads/index.html').read()
 for i in FULL:
     d=d.replace(f'src="thumbs/part-{i}.jpg"','src="'+b64(f'{R}/downloads/thumbs/part-{i}.jpg','image/jpeg')+'"')
-    d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-Part-{i}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?export=download&id={FULL[i]}" data-lite="https://drive.google.com/uc?export=download&id={LITE[i]}" target="_blank" rel="noopener">')
+    d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-Part-{i}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?id={FULL[i]}" data-lite="https://drive.google.com/uc?id={LITE[i]}" target="_blank" rel="noopener">')
     d=d.replace(f'href="files/LC-Sarmayeh-Part-{i}.mp4" data-src=',f'href="#" data-fid="{FULL[i]}" data-src=')
 for i in V11F:
     d=d.replace(f'src="thumbs/v11-part-{i}.jpg"','src="'+b64(f'{R}/downloads/thumbs/v11-part-{i}.jpg','image/jpeg')+'"')
-    d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-{V11T.get(i,"v11")}-Part-{i:02d}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?export=download&id={V11F[i]}" data-lite="https://drive.google.com/uc?export=download&id={V11L[i]}" target="_blank" rel="noopener">')
+    d=d.replace(f'<a class="btn" href="files/LC-Sarmayeh-{V11T.get(i,"v11")}-Part-{i:02d}.mp4" download>',f'<a class="btn dl" href="https://drive.google.com/uc?id={V11F[i]}" data-lite="https://drive.google.com/uc?id={V11L[i]}" target="_blank" rel="noopener">')
     d=d.replace(f'href="files/LC-Sarmayeh-{V11T.get(i,"v11")}-Part-{i:02d}.mp4" data-src=',f'href="#" data-fid="{V11F[i]}" data-src=')
 d=d.replace("a.href=a.getAttribute('href').replace('.mp4','-720.mp4')","a.href=a.dataset.lite").replace("document.querySelectorAll('a[download]')","document.querySelectorAll('a.dl')")
 css='<style>#pmI{display:none;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.pm.gd #pmV,.pm.gd #pmL{display:none!important}.pm.gd #pmI{display:block}.pm.full.gd #pmI{height:100%;aspect-ratio:auto;border-radius:0}</style>'
