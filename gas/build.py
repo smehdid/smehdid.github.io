@@ -3,9 +3,9 @@ R='/workspace/work/ghsite'
 def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 FULL={}  # v10 parts removed from site 2026-12-29 (only latest version kept)
 LITE={}
-V11F={1:'1eAP9JRF3ny4al9h6gvTK7S4labi6Akoq',2:'1zPBBSS-K7onkBD_AwaQNFudMWo1V8cTs',3:'1B6-cIu2fUQ207OuOUZU8vFeP0Jikvtqh',4:'1We31psPCiVr9KQ2D2TI8nunrr3iRSo7Q',5:'1eXN79kX0f9suMmHe5BGq53tJgLIyVFEh'}
-V11T={1:'v11b',2:'v11b3',3:'v11d',4:'v11',5:'v11f'}
-V11L={1:'1Wcn91bNHn61GSirPx9vnABqGNMhXtKid',2:'1nGZHraROMyMu--mAVhgqdJ6C_BeGs-e2',3:'15QXEsXq0qzuQFpSFFtCX2II3kVCNHcw5',4:'10j20o8F6lIQkxhjpA-Ekyd67iTfAmp3Y',5:'1JObb6hsqqgLE6Wy5oKiBir0TWGEqR8mJ'}
+V11F={2:'1zPBBSS-K7onkBD_AwaQNFudMWo1V8cTs',3:'1B6-cIu2fUQ207OuOUZU8vFeP0Jikvtqh',4:'1We31psPCiVr9KQ2D2TI8nunrr3iRSo7Q',5:'1eXN79kX0f9suMmHe5BGq53tJgLIyVFEh',1:'1Wg5onLRD9Ft8sdAkr-QjX_aJcJOy6K3g'}
+V11T={2:'v11b3',3:'v11d',4:'v11',5:'v11f',1:'v11v8'}
+V11L={2:'1nGZHraROMyMu--mAVhgqdJ6C_BeGs-e2',3:'15QXEsXq0qzuQFpSFFtCX2II3kVCNHcw5',4:'10j20o8F6lIQkxhjpA-Ekyd67iTfAmp3Y',5:'1JObb6hsqqgLE6Wy5oKiBir0TWGEqR8mJ',1:'1DIo2H2lvND_j1p9WWp4mOz7zTN9pggfw'}
 # home
 if not os.path.exists('/tmp/r.webp'):
     _m=re.search(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',open(f'{R}/gas/home.html').read());open('/tmp/r.webp','wb').write(base64.b64decode(_m.group(1)))
